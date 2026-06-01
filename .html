@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Kirana Shop</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f4f4;
+}
+
+header{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:20px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+button{
+    background:green;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+.cart-box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+#bill{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>🛒 Smart Kirana Shop</h1>
+    <p>Simple Online Grocery Store</p>
+</header>
+
+<div class="container">
+
+    <h2>Available Products</h2>
+
+    <div class="products">
+
+        <div class="card">
+            <h3>Rice</h3>
+            <p>₹60/kg</p>
+            <button onclick="addToCart('Rice',60)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <h3>Sugar</h3>
+            <p>₹45/kg</p>
+            <button onclick="addToCart('Sugar',45)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <h3>Oil</h3>
+            <p>₹120/L</p>
+            <button onclick="addToCart('Oil',120)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <h3>Milk</h3>
+            <p>₹30</p>
+            <button onclick="addToCart('Milk',30)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <h3>Tea Powder</h3>
+            <p>₹80</p>
+            <button onclick="addToCart('Tea Powder',80)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <h3>Biscuits</h3>
+            <p>₹20</p>
+            <button onclick="addToCart('Biscuits',20)">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <div class="cart-box">
+        <h2>Cart</h2>
+
+        <ul id="cart"></ul>
+
+        <h3>Total: ₹<span id="total">0</span></h3>
+
+        <button onclick="generateBill()">Generate Bill</button>
+        <button onclick="clearCart()">Clear Cart</button>
+    </div>
+
+    <div id="bill"></div>
+
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(product, price){
+
+    cart.push({
+        name: product,
+        price: price
+    });
+
+    total += price;
+
+    displayCart();
+}
+
+function displayCart(){
+
+    let cartList = document.getElementById("cart");
+
+    cartList.innerHTML = "";
+
+    cart.forEach(item => {
+
+        let li = document.createElement("li");
+
+        li.innerHTML = item.name + " - ₹" + item.price;
+
+        cartList.appendChild(li);
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function generateBill(){
+
+    let output = "<h2>Bill Receipt</h2>";
+
+    cart.forEach(item => {
+
+        output += item.name +
+                  " - ₹" +
+                  item.price +
+                  "<br>";
+    });
+
+    output += "<hr>";
+    output += "<h3>Total Amount: ₹" + total + "</h3>";
+
+    document.getElementById("bill").innerHTML = output;
+}
+
+function clearCart(){
+
+    cart = [];
+    total = 0;
+
+    document.getElementById("cart").innerHTML = "";
+    document.getElementById("total").innerText = "0";
+    document.getElementById("bill").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
